@@ -165,12 +165,12 @@ document.addEventListener('DOMContentLoaded', function () {
                     label: 'Score Awarded',
                     data: [formatting, keywords, skills, sections, contact, readability],
                     backgroundColor: [
-                        '#0D9488', // Primary Teal
-                        '#14B8A6', // Bright Teal
-                        '#0F766E', // Deep Teal
-                        '#2DD4BF', // Vibrant Teal
-                        '#115E59', // Dark Slate Teal
-                        '#5EEAD4'  // Light Teal
+                        '#7CFC00', // Primary Parrot Green
+                        '#65CC00', // Vivid Lime Green
+                        '#52B202', // Lush Parrot Green
+                        '#8DFE1A', // Bright Parrot Green
+                        '#3E8E00', // Forest Green
+                        '#A3FF33'  // Light Parrot Tint
                     ],
                     borderRadius: 6
                 }]
@@ -206,7 +206,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 labels: ['Detected Sections', 'Missing Sections'],
                 datasets: [{
                     data: [detected, missing],
-                    backgroundColor: ['#0D9488', '#E2E8F0'],
+                    backgroundColor: ['#7CFC00', '#E2E8F0'],
                     borderWidth: 0
                 }]
             },

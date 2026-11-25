@@ -1,40 +1,57 @@
 /* ==========================================================================
-   ATS Resume Checker — Minimalist Modern SaaS Design System
-   Color Palette:
-   - Charcoal:        #0F172A
-   - Teal:            #0D9488
-   - White:           #FFFFFF
-   - Light Background:#F8FAFC
-   - Light Teal:      #5EEAD4
-   - Text Primary:    #1E293B
-   - Text Muted:      #64748B
-   - Border Subtle:   #E2E8F0
+   ATS Resume Checker — White + Parrot Green Theme
+   Design System:
+   - Main Background:  Pure White (#FFFFFF)
+   - Primary Accent:   Parrot Green (#7CFC00)
+   - Hover Green:      Slightly Darker Green (#65CC00 / #52B202)
+   - High-Contrast:    Lush Emerald Green (#15803D) for text highlights on white
+   - Cards:            White with subtle green borders & soft shadows
+   - Navbar:           White with parrot green highlights
+   - Headings:         Dark slate (#0F172A) with selected green highlights
+   - Icons:            Parrot Green (#15803D / #7CFC00)
+   - Footer:           Deep Luxury Forest Green (#0A1C0F) with white text
    ========================================================================== */
 
 :root {
-    --color-charcoal: #0F172A;
-    --color-charcoal-card: #1E293B;
-    --color-charcoal-subtle: #1E293B;
-    --color-teal: #0D9488;
-    --color-teal-hover: #0F766E;
-    --color-teal-light: #5EEAD4;
-    --color-teal-subtle: rgba(13, 148, 136, 0.10);
-    --color-bg: #F8FAFC;
+    /* Parrot Green Palette */
+    --color-parrot: #7CFC00;                     /* Pure Parrot Green */
+    --color-parrot-hover: #65CC00;               /* Slightly darker green for hover */
+    --color-parrot-dark: #52B202;                /* Darker accent green */
+    --color-parrot-deep: #15803D;                /* Accessible high-contrast green for text (4.8+:1) */
+    --color-parrot-light: #A3FF33;               /* Light parrot tint */
+    --color-parrot-subtle: rgba(124, 252, 0, 0.15); /* Light transparent tint */
+    --color-parrot-border: rgba(124, 252, 0, 0.35); /* Subtle green border */
+    --color-parrot-glow: rgba(124, 252, 0, 0.25);   /* Parrot green glow */
+
+    /* Dark Green for Footer & Dark Accent Cards */
+    --color-dark-green: #0A1C0F;                 /* Deep luxury forest green */
+    --color-dark-green-card: #0F2916;            /* Lighter forest green */
+    --color-dark-green-subtle: #14371E;          /* Subtle card element */
+
+    /* Base Palette */
+    --color-bg: #FFFFFF;                         /* Pure White Main Background */
     --color-white: #FFFFFF;
-    --color-text: #1E293B;
+    --color-text: #0F172A;                       /* Dark Slate Text */
     --color-muted: #64748B;
     --color-border: #E2E8F0;
-    --color-success: #0D9488;
+    --color-success: #7CFC00;
     --color-warning: #F59E0B;
     --color-danger: #EF4444;
-    
-    /* Legacy aliases for seamless template compatibility */
-    --color-navy: var(--color-charcoal);
-    --color-navy-dark: #090D16;
-    --color-navy-subtle: #1E293B;
-    --color-purple: var(--color-teal);
-    --color-purple-hover: var(--color-teal-hover);
-    --color-purple-subtle: var(--color-teal-subtle);
+
+    /* Legacy compatibility aliases */
+    --color-teal: var(--color-parrot-deep);
+    --color-teal-hover: var(--color-parrot-hover);
+    --color-teal-light: var(--color-parrot);
+    --color-teal-subtle: var(--color-parrot-subtle);
+    --color-charcoal: var(--color-dark-green);
+    --color-charcoal-card: var(--color-dark-green-card);
+    --color-charcoal-subtle: var(--color-dark-green-subtle);
+    --color-navy: var(--color-dark-green);
+    --color-navy-dark: #06140A;
+    --color-navy-subtle: var(--color-dark-green-card);
+    --color-purple: var(--color-parrot-deep);
+    --color-purple-hover: var(--color-parrot-hover);
+    --color-purple-subtle: var(--color-parrot-subtle);
 
     --border-radius-sm: 8px;
     --border-radius-md: 12px;
@@ -44,207 +61,268 @@
 
 body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background-color: var(--color-bg);
+    background-color: #FFFFFF !important;
     color: var(--color-text);
     -webkit-font-smoothing: antialiased;
     letter-spacing: -0.011em;
 }
 
-/* ---------------- 1. Navbar: Charcoal background with white text ---------------- */
-.navbar,
-.bg-navy,
-.bg-charcoal {
-    background-color: var(--color-charcoal) !important;
+main {
+    background-color: #FFFFFF !important;
 }
 
-.bg-charcoal-subtle,
-.bg-navy-subtle {
-    background-color: var(--color-charcoal-card) !important;
+/* ---------------- 1. Navbar: Pure White with Parrot Green Highlights ---------------- */
+.navbar {
+    background-color: #FFFFFF !important;
+    border-bottom: 1.5px solid rgba(124, 252, 0, 0.35) !important;
+    box-shadow: 0 4px 20px -2px rgba(124, 252, 0, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.03) !important;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
 }
 
 .brand-icon {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 36px;
-    height: 36px;
-    border-radius: 9px;
-    background: linear-gradient(135deg, var(--color-teal), var(--color-teal-light));
-    color: #0F172A;
-    font-size: 1.05rem;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #7CFC00 0%, #52B202 100%) !important;
+    color: #0A1C0F !important;
+    font-size: 1.1rem;
     font-weight: 700;
+    box-shadow: 0 2px 10px rgba(124, 252, 0, 0.35);
 }
 
 .brand-text {
-    font-weight: 700;
-    font-size: 1.25rem;
+    font-weight: 800;
+    font-size: 1.3rem;
     letter-spacing: -0.5px;
-    color: #FFFFFF;
+    color: #0F172A !important;
+}
+
+.brand-text .text-teal,
+.brand-text span {
+    color: #15803D !important;
 }
 
 .navbar .nav-link {
-    color: rgba(255, 255, 255, 0.75) !important;
-    font-size: 0.92rem;
+    color: #1E293B !important;
+    font-size: 0.94rem;
     font-weight: 500;
-    transition: color var(--transition-speed);
+    padding: 0.5rem 0.9rem !important;
+    border-radius: 8px;
+    transition: all var(--transition-speed);
 }
 
-.navbar .nav-link:hover,
+.navbar .nav-link:hover {
+    color: #15803D !important;
+    background-color: rgba(124, 252, 0, 0.12);
+}
+
 .navbar .nav-link.active {
-    color: #FFFFFF !important;
+    color: #0F172A !important;
+    background-color: rgba(124, 252, 0, 0.22);
+    font-weight: 600;
 }
 
-/* ---------------- 2. Hero Section: Charcoal + subtle Teal gradient ---------------- */
+.navbar-toggler {
+    border: 1.5px solid rgba(124, 252, 0, 0.5) !important;
+    padding: 0.35rem 0.65rem;
+    border-radius: 8px;
+}
+
+.navbar-toggler-icon {
+    filter: invert(15%) sepia(85%) saturate(800%) hue-rotate(85deg);
+}
+
+.navbar .btn-outline-light {
+    border: 1.5px solid #7CFC00 !important;
+    color: #0F172A !important;
+    background-color: #FFFFFF !important;
+    font-weight: 600;
+    transition: all var(--transition-speed);
+}
+
+.navbar .btn-outline-light:hover {
+    background-color: #7CFC00 !important;
+    border-color: #65CC00 !important;
+    color: #0A1C0F !important;
+    box-shadow: 0 4px 12px rgba(124, 252, 0, 0.35);
+}
+
+/* ---------------- 2. Hero Section: Subtle Parrot Green Gradients ---------------- */
 .hero-section {
-    background: linear-gradient(135deg, #0F172A 0%, #111E38 60%, #042F2E 100%);
+    background: linear-gradient(135deg, #FFFFFF 0%, #F5FCF0 50%, #ECFBE4 100%) !important;
     position: relative;
     overflow: hidden;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    border-bottom: 1.5px solid rgba(124, 252, 0, 0.25);
+    color: #0F172A !important;
 }
 
 .hero-section::before {
     content: '';
     position: absolute;
-    top: -40%;
+    top: -30%;
     right: -10%;
-    width: 500px;
-    height: 500px;
-    background: radial-gradient(circle, rgba(13, 148, 136, 0.15) 0%, rgba(15, 23, 42, 0) 70%);
+    width: 550px;
+    height: 550px;
+    background: radial-gradient(circle, rgba(124, 252, 0, 0.2) 0%, rgba(255, 255, 255, 0) 70%);
     pointer-events: none;
 }
 
-.text-light-muted {
-    color: #94A3B8;
+.hero-section::after {
+    content: '';
+    position: absolute;
+    bottom: -20%;
+    left: -5%;
+    width: 420px;
+    height: 420px;
+    background: radial-gradient(circle, rgba(124, 252, 0, 0.14) 0%, rgba(255, 255, 255, 0) 70%);
+    pointer-events: none;
+}
+
+.hero-section h1 {
+    color: #0F172A !important;
+}
+
+.hero-section .text-light-muted {
+    color: #475569 !important;
+}
+
+.hero-section .border-top {
+    border-color: rgba(124, 252, 0, 0.3) !important;
 }
 
 .hero-card-preview {
-    background: rgba(30, 41, 59, 0.7);
-    backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: #FFFFFF !important;
+    border: 1.5px solid rgba(124, 252, 0, 0.4) !important;
+    box-shadow: 0 16px 36px -5px rgba(124, 252, 0, 0.22), 0 4px 15px rgba(15, 23, 42, 0.05) !important;
 }
 
-/* ---------------- 3. Main Background & Cards: Pure White + Subtle Shadows ---------------- */
-.card {
-    background-color: var(--color-white);
-    border: 1px solid var(--color-border);
-    box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.04), 0 2px 6px -1px rgba(15, 23, 42, 0.02) !important;
+/* ---------------- 3. Cards: Pure White with Subtle Green Borders & Shadows ---------------- */
+.card,
+.card.border-0 {
+    background-color: #FFFFFF !important;
+    border: 1.5px solid rgba(124, 252, 0, 0.28) !important;
+    box-shadow: 0 4px 20px -2px rgba(124, 252, 0, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.03) !important;
+    transition: transform var(--transition-speed), box-shadow var(--transition-speed), border-color var(--transition-speed);
+}
+
+.card:hover,
+.card.border-0:hover,
+.hover-lift:hover {
+    transform: translateY(-3px);
+    border-color: rgba(124, 252, 0, 0.6) !important;
+    box-shadow: 0 14px 30px -4px rgba(124, 252, 0, 0.22), 0 4px 12px rgba(15, 23, 42, 0.04) !important;
 }
 
 .bg-light-section {
-    background-color: #F1F5F9;
+    background-color: #FAFCF8 !important;
+    border-top: 1px solid rgba(124, 252, 0, 0.15);
+    border-bottom: 1px solid rgba(124, 252, 0, 0.15);
 }
 
-.text-navy,
-.text-charcoal {
-    color: var(--color-charcoal) !important;
+/* ---------------- 4. Headings & High-Contrast Selected Green Highlights ---------------- */
+h1, h2, h3, h4, h5, h6,
+.text-charcoal,
+.text-navy {
+    color: #0F172A !important;
 }
 
-/* ---------------- 4. Teal Accents & Buttons ---------------- */
 .text-teal,
-.text-purple {
-    color: var(--color-teal) !important;
+.text-purple,
+.text-success,
+.text-green-highlight {
+    color: #15803D !important; /* Crisp, accessible green on white (WCAG AA 4.8+:1) */
 }
 
 .text-teal-light {
-    color: var(--color-teal-light) !important;
+    color: #7CFC00 !important;
 }
 
-.bg-teal,
-.bg-purple {
-    background-color: var(--color-teal) !important;
-    color: #FFFFFF !important;
-}
-
-.bg-teal-subtle,
-.bg-purple-subtle {
-    background-color: var(--color-teal-subtle) !important;
-    color: var(--color-teal) !important;
-}
-
-.border-teal,
-.border-purple {
-    border-color: var(--color-teal) !important;
-}
-
-.border-teal-subtle,
-.border-purple-subtle {
-    border-color: rgba(13, 148, 136, 0.25) !important;
-}
-
-/* Primary buttons: Teal with white text */
+/* ---------------- 5. Primary Buttons: Parrot Green (#7CFC00) with Darker Hover ---------------- */
 .btn-teal,
-.btn-purple {
-    background-color: var(--color-teal);
-    color: #FFFFFF !important;
-    border: 1px solid var(--color-teal);
-    font-weight: 600;
+.btn-purple,
+.btn-parrot {
+    background-color: #7CFC00 !important;
+    color: #0A1C0F !important;
+    border: 1.5px solid #70E000 !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.01em;
+    box-shadow: 0 4px 14px rgba(124, 252, 0, 0.35);
     transition: all var(--transition-speed);
 }
 
 .btn-teal:hover,
 .btn-teal:focus,
 .btn-purple:hover,
-.btn-purple:focus {
-    background-color: var(--color-teal-hover);
-    border-color: var(--color-teal-hover);
-    color: #FFFFFF !important;
-    transform: translateY(-1px);
-    box-shadow: 0 4px 14px rgba(13, 148, 136, 0.25);
+.btn-purple:focus,
+.btn-parrot:hover,
+.btn-parrot:focus {
+    background-color: #65CC00 !important; /* Slightly darker green */
+    border-color: #52B202 !important;
+    color: #0A1C0F !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(124, 252, 0, 0.5) !important;
 }
 
-/* Secondary buttons: White with Teal borders */
+/* Secondary Buttons: White with Parrot Green Border */
 .btn-outline-teal,
-.btn-outline-purple {
-    color: var(--color-teal) !important;
-    border: 1px solid var(--color-teal);
-    background-color: var(--color-white);
+.btn-outline-purple,
+.btn-outline-parrot {
+    color: #15803D !important;
+    border: 1.5px solid #7CFC00 !important;
+    background-color: #FFFFFF !important;
     font-weight: 600;
     transition: all var(--transition-speed);
 }
 
 .btn-outline-teal:hover,
-.btn-outline-purple:hover {
-    background-color: var(--color-teal);
-    color: #FFFFFF !important;
-    transform: translateY(-1px);
+.btn-outline-purple:hover,
+.btn-outline-parrot:hover {
+    background-color: #7CFC00 !important;
+    color: #0A1C0F !important;
+    border-color: #65CC00 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 14px rgba(124, 252, 0, 0.35);
 }
 
 .btn-outline-navy,
-.btn-outline-charcoal {
-    color: var(--color-charcoal);
-    border: 1px solid #CBD5E1;
-    background-color: var(--color-white);
+.btn-outline-charcoal,
+.btn-outline-light {
+    color: #0F172A !important;
+    border: 1.5px solid #7CFC00 !important;
+    background-color: #FFFFFF !important;
     font-weight: 600;
     transition: all var(--transition-speed);
 }
 
 .btn-outline-navy:hover,
-.btn-outline-charcoal:hover {
-    background-color: #F1F5F9;
-    color: var(--color-charcoal);
-    border-color: #94A3B8;
+.btn-outline-charcoal:hover,
+.btn-outline-light:hover {
+    background-color: #7CFC00 !important;
+    color: #0A1C0F !important;
+    border-color: #65CC00 !important;
+    transform: translateY(-2px);
 }
 
-/* ---------------- 5. Feature & Stat Cards ---------------- */
-.hover-lift {
-    transition: transform var(--transition-speed), box-shadow var(--transition-speed), border-color var(--transition-speed);
-}
-
-.hover-lift:hover {
-    transform: translateY(-3px);
-    border-color: rgba(13, 148, 136, 0.35) !important;
-    box-shadow: 0 12px 28px -4px rgba(15, 23, 42, 0.08) !important;
-}
-
+/* ---------------- 6. Icons & Icon Boxes ---------------- */
 .feature-icon-box {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     width: 48px;
     height: 48px;
-    background-color: var(--color-teal-subtle);
-    color: var(--color-teal);
+    background: linear-gradient(135deg, rgba(124, 252, 0, 0.22) 0%, rgba(124, 252, 0, 0.08) 100%) !important;
+    color: #15803D !important;
+    border: 1.5px solid rgba(124, 252, 0, 0.4) !important;
     border-radius: 12px;
+}
+
+.feature-icon-box i,
+.feature-icon-box svg {
+    color: #15803D !important;
 }
 
 .stat-icon-box {
@@ -253,66 +331,106 @@ body {
     justify-content: center;
     width: 46px;
     height: 46px;
-    background-color: var(--color-teal-subtle);
-    color: var(--color-teal);
+    background: linear-gradient(135deg, rgba(124, 252, 0, 0.22) 0%, rgba(124, 252, 0, 0.08) 100%) !important;
+    color: #15803D !important;
+    border: 1.5px solid rgba(124, 252, 0, 0.4) !important;
     border-radius: 10px;
+}
+
+.stat-icon-box i,
+.stat-icon-box svg {
+    color: #15803D !important;
 }
 
 .step-number {
     font-size: 1.8rem;
     font-weight: 800;
-    color: var(--color-teal);
+    color: #15803D !important;
     letter-spacing: -1px;
 }
 
 .step-card {
-    border: 1px solid var(--color-border);
-    transition: transform var(--transition-speed);
+    background-color: #FFFFFF !important;
+    border: 1.5px solid rgba(124, 252, 0, 0.28) !important;
+    box-shadow: 0 4px 20px -2px rgba(124, 252, 0, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.03) !important;
+    transition: transform var(--transition-speed), border-color var(--transition-speed), box-shadow var(--transition-speed);
 }
 
 .step-card:hover {
     transform: translateY(-3px);
+    border-color: rgba(124, 252, 0, 0.6) !important;
+    box-shadow: 0 14px 30px -4px rgba(124, 252, 0, 0.22) !important;
 }
 
-/* ---------------- 6. Dropzone (Upload) ---------------- */
+/* Standalone Icons */
+i.text-teal,
+i.text-success,
+.drop-icon.text-teal,
+.drop-icon i {
+    color: #15803D !important;
+}
+
+/* ---------------- 7. Badges & Progress Bars ---------------- */
+.badge.bg-teal,
+.badge.bg-purple {
+    background-color: #7CFC00 !important;
+    color: #0A1C0F !important;
+    font-weight: 700 !important;
+    border: 1px solid #70E000;
+}
+
+.badge.bg-teal-subtle,
+.badge.bg-purple-subtle,
+.badge.bg-success-subtle {
+    background: linear-gradient(135deg, rgba(124, 252, 0, 0.2) 0%, rgba(124, 252, 0, 0.08) 100%) !important;
+    color: #15803D !important;
+    border: 1px solid rgba(124, 252, 0, 0.4) !important;
+    font-weight: 600 !important;
+}
+
+.border-teal,
+.border-purple,
+.border-success {
+    border-color: #7CFC00 !important;
+}
+
+.border-teal-subtle,
+.border-purple-subtle {
+    border-color: rgba(124, 252, 0, 0.35) !important;
+}
+
+.progress {
+    background-color: #F1F5F9;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.progress-bar.bg-teal,
+.progress-bar.bg-purple,
+.progress-bar.bg-success {
+    background: linear-gradient(90deg, #52B202, #7CFC00) !important;
+    border-radius: 999px;
+}
+
+/* ---------------- 8. Dropzone & Upload UI ---------------- */
 .dropzone-area {
-    border: 2px dashed #CBD5E1;
-    background-color: #FAFAFC;
+    border: 2px dashed rgba(124, 252, 0, 0.5) !important;
+    background: linear-gradient(180deg, #FFFFFF 0%, #F7FDF3 100%) !important;
     cursor: pointer;
-    transition: border-color var(--transition-speed), background-color var(--transition-speed);
+    transition: all var(--transition-speed);
 }
 
 .dropzone-area.dragover {
-    border-color: var(--color-teal);
-    background-color: rgba(13, 148, 136, 0.05);
+    border-color: #7CFC00 !important;
+    background-color: rgba(124, 252, 0, 0.15) !important;
+    box-shadow: 0 0 20px rgba(124, 252, 0, 0.35);
 }
 
 .cursor-pointer {
     cursor: pointer;
 }
 
-/* ---------------- 7. Loading Overlay ---------------- */
-.loading-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background: rgba(15, 23, 42, 0.75);
-    backdrop-filter: blur(4px);
-    z-index: 9999;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.loading-box {
-    max-width: 420px;
-    width: 90%;
-    border: 1px solid var(--color-border);
-}
-
-/* ---------------- 8. ATS Score & Teal Progress Indicators ---------------- */
+/* ---------------- 9. Score Circles & Analytics Indicators ---------------- */
 .score-circle-wrapper {
     position: relative;
     width: 140px;
@@ -331,55 +449,40 @@ body {
     transition: transform var(--transition-speed);
 }
 
-/* Teal circular score indicators */
 .score-green {
-    border-color: var(--color-teal);
-    background: rgba(13, 148, 136, 0.06);
-    color: var(--color-teal);
+    border-color: #7CFC00 !important;
+    background: rgba(124, 252, 0, 0.08) !important;
+    color: #15803D !important;
 }
 
 .score-orange {
-    border-color: #F59E0B;
-    background: rgba(245, 158, 11, 0.06);
-    color: #D97706;
+    border-color: #F59E0B !important;
+    background: rgba(245, 158, 11, 0.06) !important;
+    color: #D97706 !important;
 }
 
 .score-red {
-    border-color: #EF4444;
-    background: rgba(239, 68, 68, 0.06);
-    color: #DC2626;
+    border-color: #EF4444 !important;
+    background: rgba(239, 68, 68, 0.06) !important;
+    color: #DC2626 !important;
 }
 
 .score-number {
     line-height: 1;
 }
 
-/* Progress bars with Teal accents */
-.progress-bar.bg-success,
-.progress-bar.bg-teal {
-    background-color: var(--color-teal) !important;
-}
-
-.progress-bar.bg-purple {
-    background-color: var(--color-teal) !important;
-}
-
-.progress-bar.bg-info {
-    background-color: #0284C7 !important;
-}
-
-/* ---------------- 9. Footer: Enhanced Text Visibility & Styling ---------------- */
+/* ---------------- 10. Footer: Deep Luxury Forest Green with Pure White Text ---------------- */
 footer.bg-navy,
 footer.bg-charcoal,
 footer {
-    background-color: var(--color-charcoal) !important;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-    color: #E2E8F0;
+    background: linear-gradient(180deg, #0D2614 0%, #06150A 100%) !important;
+    border-top: 2px solid rgba(124, 252, 0, 0.3) !important;
+    color: #E2E8F0 !important;
     font-size: 0.95rem;
     line-height: 1.6;
 }
 
-/* Headings: pure white (#FFFFFF), weight 700, increased size & spacing */
+/* Headings: pure white (#FFFFFF), weight 700 */
 footer h1,
 footer h2,
 footer h3,
@@ -418,7 +521,7 @@ footer .text-muted,
 footer span.text-muted,
 footer div.text-muted,
 footer p.text-muted {
-    color: #E2E8F0 !important;
+    color: #CBD5E1 !important;
     opacity: 1 !important;
     font-weight: 500;
 }
@@ -446,7 +549,7 @@ footer .footer-link {
 
 footer a:hover,
 footer .footer-link:hover {
-    color: var(--color-teal-light) !important;
+    color: #7CFC00 !important;
     text-decoration: none;
     transform: translateX(3px);
 }
@@ -458,7 +561,10 @@ footer ul li {
 }
 
 /* Academic details card text visibility */
-footer .bg-navy-subtle {
+footer .bg-navy-subtle,
+footer .bg-charcoal-subtle {
+    background-color: rgba(20, 55, 30, 0.85) !important;
+    border: 1px solid rgba(124, 252, 0, 0.25) !important;
     line-height: 1.65;
 }
 
@@ -472,30 +578,88 @@ footer .fw-bold {
 
 footer .text-purple,
 footer .text-teal {
-    color: var(--color-teal-light) !important;
+    color: #7CFC00 !important;
     opacity: 1 !important;
 }
 
 /* Divider visibility */
 footer hr,
 footer .border-secondary {
-    border-color: rgba(255, 255, 255, 0.12) !important;
+    border-color: rgba(124, 252, 0, 0.25) !important;
     opacity: 1 !important;
 }
 
-/* ---------------- 10. Utilities & Badges ---------------- */
-.badge.bg-success {
-    background-color: var(--color-teal) !important;
+/* ---------------- 11. Dark Accent Cards & Sections (About, Contact, Dashboard) ---------------- */
+.card.bg-charcoal,
+.card.bg-navy,
+.dashboard-banner.bg-charcoal,
+section.bg-charcoal {
+    background: linear-gradient(135deg, #0B2012 0%, #11331D 60%, #153E23 100%) !important;
+    border: 1.5px solid rgba(124, 252, 0, 0.3) !important;
+    box-shadow: 0 10px 30px -5px rgba(11, 32, 18, 0.35), 0 0 20px rgba(124, 252, 0, 0.1) !important;
     color: #FFFFFF !important;
 }
 
-.badge.bg-success-subtle {
-    background-color: var(--color-teal-subtle) !important;
-    color: var(--color-teal) !important;
+.card.bg-charcoal h1, .card.bg-charcoal h2, .card.bg-charcoal h3,
+.card.bg-charcoal h4, .card.bg-charcoal h5, .card.bg-charcoal h6,
+.dashboard-banner h1, .dashboard-banner h2, .dashboard-banner h3,
+section.bg-charcoal h1, section.bg-charcoal h2, section.bg-charcoal h3 {
+    color: #FFFFFF !important;
 }
 
-.border-success-subtle {
-    border-color: rgba(13, 148, 136, 0.25) !important;
+.card.bg-charcoal .text-light-muted,
+.dashboard-banner .text-light-muted,
+section.bg-charcoal .text-light-muted {
+    color: #CBD5E1 !important;
+}
+
+.card.bg-charcoal .bg-charcoal-subtle,
+.card.bg-charcoal .bg-navy-subtle {
+    background-color: rgba(20, 55, 30, 0.85) !important;
+    border: 1px solid rgba(124, 252, 0, 0.25) !important;
+}
+
+.card.bg-charcoal .text-teal,
+.dashboard-banner .text-teal,
+section.bg-charcoal .text-teal {
+    color: #7CFC00 !important;
+}
+
+/* ---------------- 12. Forms & Tables ---------------- */
+.form-control:focus,
+.form-select:focus {
+    border-color: #7CFC00 !important;
+    box-shadow: 0 0 0 0.25rem rgba(124, 252, 0, 0.25) !important;
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(124, 252, 0, 0.05) !important;
+}
+
+/* ---------------- 13. Loading Overlay & Utilities ---------------- */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(10, 28, 15, 0.75);
+    backdrop-filter: blur(4px);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.loading-box {
+    max-width: 420px;
+    width: 90%;
+    border: 1.5px solid rgba(124, 252, 0, 0.4) !important;
+    box-shadow: 0 16px 36px rgba(124, 252, 0, 0.2) !important;
+}
+
+.loading-box .spinner-border {
+    color: #7CFC00 !important;
 }
 
 .max-w-700 { max-width: 700px; }
@@ -512,6 +676,7 @@ footer .border-secondary {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background-color: #F1F5F9;
-    color: var(--color-muted);
+    background: rgba(124, 252, 0, 0.12) !important;
+    color: #15803D !important;
+    border: 1px solid rgba(124, 252, 0, 0.3) !important;
 }
