@@ -368,21 +368,119 @@ body {
     background-color: #0284C7 !important;
 }
 
-/* ---------------- 9. Footer: Charcoal Background with White Text ---------------- */
+/* ---------------- 9. Footer: Enhanced Text Visibility & Styling ---------------- */
 footer.bg-navy,
-footer.bg-charcoal {
+footer.bg-charcoal,
+footer {
     background-color: var(--color-charcoal) !important;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: #E2E8F0;
+    font-size: 0.95rem;
+    line-height: 1.6;
 }
 
-.footer-link {
-    color: #94A3B8;
+/* Headings: pure white (#FFFFFF), weight 700, increased size & spacing */
+footer h1,
+footer h2,
+footer h3,
+footer h4,
+footer h5,
+footer h6,
+footer .h1,
+footer .h2,
+footer .h3,
+footer .h4,
+footer .h5,
+footer .h6 {
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.01em;
+    opacity: 1 !important;
+}
+
+footer h6 {
+    font-size: 1.05rem;
+    margin-bottom: 1.1rem;
+    line-height: 1.4;
+}
+
+/* Paragraph text: light grey (#E2E8F0), weight 500, proper line spacing */
+footer p {
+    color: #E2E8F0 !important;
+    font-weight: 500;
+    font-size: 0.95rem;
+    line-height: 1.65;
+    opacity: 1 !important;
+}
+
+/* Remove low opacity and faded text effects across all footer text */
+footer .text-muted,
+footer span.text-muted,
+footer div.text-muted,
+footer p.text-muted {
+    color: #E2E8F0 !important;
+    opacity: 1 !important;
+    font-weight: 500;
+}
+
+/* Subtle values and labels inside footer */
+footer .small,
+footer small {
+    font-size: 0.92rem !important;
+    line-height: 1.6;
+    font-weight: 500;
+}
+
+/* Footer links: pure white (#FFFFFF), weight 500, clearly visible */
+footer a,
+footer .footer-link {
+    color: #FFFFFF !important;
+    font-weight: 500;
+    font-size: 0.95rem;
+    line-height: 1.6;
     text-decoration: none;
-    transition: color var(--transition-speed);
+    opacity: 1 !important;
+    transition: color var(--transition-speed), transform var(--transition-speed);
+    display: inline-block;
 }
 
-.footer-link:hover {
-    color: var(--color-teal-light);
+footer a:hover,
+footer .footer-link:hover {
+    color: var(--color-teal-light) !important;
+    text-decoration: none;
+    transform: translateX(3px);
+}
+
+/* List spacing and weight */
+footer ul li {
+    line-height: 1.6;
+    font-weight: 500;
+}
+
+/* Academic details card text visibility */
+footer .bg-navy-subtle {
+    line-height: 1.65;
+}
+
+footer .bg-navy-subtle .text-white,
+footer strong.text-white,
+footer .fw-bold {
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+    opacity: 1 !important;
+}
+
+footer .text-purple,
+footer .text-teal {
+    color: var(--color-teal-light) !important;
+    opacity: 1 !important;
+}
+
+/* Divider visibility */
+footer hr,
+footer .border-secondary {
+    border-color: rgba(255, 255, 255, 0.12) !important;
+    opacity: 1 !important;
 }
 
 /* ---------------- 10. Utilities & Badges ---------------- */
