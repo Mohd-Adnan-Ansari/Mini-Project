@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}About — ATS Resume Checker{% endblock %}
+
+{% block content %}
+<div class="container py-4 py-lg-5">
+    <!-- Header Hero -->
+    <div class="max-w-800 mx-auto text-center mb-5">
+        <span class="badge bg-teal-subtle text-teal border border-teal-subtle px-3 py-1 rounded-pill fw-semibold mb-2">Project Overview</span>
+        <h2 class="display-6 fw-bold text-charcoal">About ATS Resume Checker</h2>
+        <p class="lead text-muted">
+            A comprehensive Applicant Tracking System (ATS) evaluation platform built to bridge the gap between job seekers and automated recruiter screening filters.
+        </p>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <!-- The Problem -->
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="feature-icon-box bg-danger-subtle text-danger rounded-3 me-3">
+                        <i class="fa-solid fa-filter-circle-xmark fs-4"></i>
+                    </div>
+                    <h5 class="fw-bold text-charcoal mb-0">The Problem with Modern Screening</h5>
+                </div>
+                <p class="text-muted small">
+                    Over 75% of job applications are eliminated before a human recruiter ever sees them. Modern companies use Applicant Tracking Systems (ATS) that parse resumes for specific section keywords, standardized headings, and job description alignment.
+                </p>
+                <p class="text-muted small mb-0">
+                    Students, fresh graduates, and experienced candidates often miss out on interviews simply because their resumes suffer from unparseable layouts, missing standard headings, or absent keywords.
+                </p>
+            </div>
+        </div>
+
+        <!-- The Solution -->
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="feature-icon-box bg-teal-subtle text-teal rounded-3 me-3">
+                        <i class="fa-solid fa-circle-check fs-4"></i>
+                    </div>
+                    <h5 class="fw-bold text-charcoal mb-0">Our Solution</h5>
+                </div>
+                <p class="text-muted small">
+                    ATS Resume Checker provides an open, transparent, and explainable 100-point scoring engine. Rather than generating arbitrary scores, the system rigorously parses raw document text, verifies section completeness, and detects technical skills.
+                </p>
+                <p class="text-muted small mb-0">
+                    By providing optional job description comparison via Scikit-Learn TF-IDF vectorization and Cosine Similarity, job seekers can directly target specific job requirements.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Academic Project Specifications Card -->
+    <div class="card border-0 shadow-sm rounded-4 bg-charcoal text-white p-4 p-lg-5 mb-5">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+                <span class="badge bg-teal mb-3 px-3 py-1 rounded-pill">Academic Credentials</span>
+                <h3 class="fw-bold text-white mb-3">B.Tech Mini Project — Team 33</h3>
+                <div class="d-flex flex-column gap-2 text-light-muted small">
+                    <div><strong class="text-white">Institute:</strong> Goel Institute of Technology & Management, Lucknow</div>
+                    <div><strong class="text-white">Branch:</strong> Computer Science & Engineering (AI & ML)</div>
+                    <div><strong class="text-white">Project Guide:</strong> <span class="text-teal fw-bold">Mr. Aman Mishra</span></div>
+                    <div><strong class="text-white">Session:</strong> 2026 Academic Cycle</div>
+                </div>
+            </div>
+            <div class="col-lg-5 text-lg-end">
+                <div class="p-3 rounded-3 bg-charcoal-subtle border border-secondary border-opacity-25 text-start small">
+                    <div class="text-teal fw-bold mb-2"><i class="fa-solid fa-code-branch me-1"></i> Core Architecture</div>
+                    <ul class="list-unstyled mb-0 d-flex flex-column gap-1 text-light-muted">
+                        <li>&bull; Python Flask + SQLAlchemy</li>
+                        <li>&bull; TF-IDF & Cosine Similarity</li>
+                        <li>&bull; PyMuPDF & python-docx</li>
+                        <li>&bull; ReportLab PDF Reporting</li>
+                        <li>&bull; Chart.js Responsive Analytics</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Contact Us — ATS Resume Checker{% endblock %}
+
+{% block content %}
+<div class="container py-4 py-lg-5">
+    <div class="row g-5">
+        <!-- Contact Form Column -->
+        <div class="col-lg-7">
+            <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 bg-white">
+                <div class="mb-4">
+                    <span class="badge bg-teal-subtle text-teal border border-teal-subtle px-3 py-1 rounded-pill fw-semibold mb-2">Get in Touch</span>
+                    <h3 class="fw-bold text-charcoal">Send Us a Message</h3>
+                    <p class="text-muted small">Have feedback, suggestions, or inquiries regarding the ATS Resume Checker project? Drop us a note below.</p>
+                </div>
+
+                <form method="POST" action="{{ url_for('contact.index') }}">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="name" class="form-label small fw-semibold text-charcoal">Full Name</label>
+                            <input type="text" class="form-control rounded-3" id="name" name="name" value="{{ name or '' }}" placeholder="John Doe" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="email" class="form-label small fw-semibold text-charcoal">Email Address</label>
+                            <input type="email" class="form-control rounded-3" id="email" name="email" value="{{ email or '' }}" placeholder="john@example.com" required>
+                        </div>
+                        <div class="col-12">
+                            <label for="subject" class="form-label small fw-semibold text-charcoal">Subject</label>
+                            <input type="text" class="form-control rounded-3" id="subject" name="subject" value="{{ subject or '' }}" placeholder="Feedback on ATS Scoring Algorithm" required>
+                        </div>
+                        <div class="col-12">
+                            <label for="message" class="form-label small fw-semibold text-charcoal">Message Content</label>
+                            <textarea class="form-control rounded-3" id="message" name="message" rows="5" placeholder="Share your detailed feedback or questions..." required>{{ message or '' }}</textarea>
+                            <div class="form-text text-muted small">Minimum 10 characters required.</div>
+                        </div>
+                        <div class="col-12 mt-4">
+                            <button type="submit" class="btn btn-teal btn-lg px-4 rounded-pill fw-semibold shadow-sm">
+                                <i class="fa-solid fa-paper-plane me-2"></i> Submit Message
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Project & Academic Information Column -->
+        <div class="col-lg-5">
+            <div class="card border-0 shadow-sm rounded-4 p-4 bg-charcoal text-white h-100">
+                <h5 class="fw-bold text-white mb-3">
+                    <i class="fa-solid fa-building-columns text-teal me-2"></i> Institutional Info
+                </h5>
+                <div class="d-flex flex-column gap-3 text-light-muted small mb-4">
+                    <div>
+                        <strong class="text-white d-block mb-1">Institute</strong>
+                        Goel Institute of Technology & Management, Lucknow
+                    </div>
+                    <div>
+                        <strong class="text-white d-block mb-1">Department</strong>
+                        Computer Science & Engineering (AI & ML)
+                    </div>
+                    <div>
+                        <strong class="text-white d-block mb-1">Project Guide</strong>
+                        Mr. Aman Mishra
+                    </div>
+                    <div>
+                        <strong class="text-white d-block mb-1">Team</strong>
+                        Team 33 &bull; B.Tech Mini Project
+                    </div>
+                </div>
+
+                <hr class="border-secondary border-opacity-25 my-3">
+
+                <div class="p-3 rounded-3 bg-charcoal-subtle border border-secondary border-opacity-25 small text-light-muted">
+                    <i class="fa-solid fa-circle-info text-teal me-1"></i>
+                    <strong>Note:</strong> Submitted messages are saved directly to the database for academic review and project evaluation.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

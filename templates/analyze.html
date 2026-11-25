@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block title %}Analyze Resume — ATS Resume Checker{% endblock %}
+
+{% block content %}
+<div class="container py-4 py-lg-5">
+    <div class="max-w-900 mx-auto">
+        <div class="text-center mb-4">
+            <span class="badge bg-teal-subtle text-teal px-3 py-1 rounded-pill fw-semibold mb-2">Resume Scanner</span>
+            <h2 class="fw-bold text-charcoal">Upload Your Resume for ATS Analysis</h2>
+            <p class="text-muted small">Supports PDF and DOCX files up to 10MB. Scanned image documents without selectable text will be rejected.</p>
+        </div>
+
+        <form method="POST" action="{{ url_for('resume.analyze') }}" enctype="multipart/form-data" id="resumeForm">
+            <div class="row g-4">
+                <!-- Resume File Upload Card -->
+                <div class="col-lg-7">
+                    <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100">
+                        <h5 class="fw-bold text-charcoal mb-3">
+                            <i class="fa-solid fa-file-arrow-up text-teal me-2"></i> 1. Select Resume File
+                        </h5>
+
+                        <!-- Drag and Drop Area -->
+                        <div class="dropzone-area p-4 text-center rounded-3 mb-3 border-2 border-dashed" id="dropZone">
+                            <input type="file" name="resume" id="resumeFile" class="d-none" accept=".pdf,.docx" required>
+                            
+                            <div id="dropzoneContent">
+                                <div class="drop-icon text-teal mb-2">
+                                    <i class="fa-solid fa-cloud-arrow-up fs-1"></i>
+                                </div>
+                                <h6 class="fw-semibold text-charcoal mb-1">Drag and drop your resume here</h6>
+                                <p class="text-muted small mb-2">or <span class="text-teal fw-semibold cursor-pointer" id="browseBtn">browse files</span> from your computer</p>
+                                <span class="badge bg-light text-muted border">Supported: .PDF, .DOCX (Max 10MB)</span>
+                            </div>
+
+                            <!-- Selected File Indicator -->
+                            <div id="fileInfoBox" class="d-none p-3 rounded-3 bg-light text-start">
+                                <div class="d-flex align-items-center justify-content-between">
+                                    <div class="d-flex align-items-center overflow-hidden">
+                                        <i class="fa-solid fa-file-circle-check text-teal fs-3 me-3"></i>
+                                        <div class="text-truncate">
+                                            <div class="fw-bold text-charcoal text-truncate" id="selectedFileName">resume.pdf</div>
+                                            <small class="text-muted" id="selectedFileSize">0 KB</small>
+                                        </div>
+                                    </div>
+                                    <button type="button" class="btn btn-sm btn-outline-danger rounded-circle" id="removeFileBtn" title="Remove file">
+                                        <i class="fa-solid fa-xmark"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-info border-0 rounded-3 small mb-0">
+                            <i class="fa-solid fa-circle-info me-1"></i>
+                            <strong>Privacy Guarantee:</strong> Your uploaded documents are processed securely and discarded immediately after NLP analysis.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Job Description (Optional) Card -->
+                <div class="col-lg-5">
+                    <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="fw-bold text-charcoal mb-0">
+                                <i class="fa-solid fa-bullseye text-teal me-2"></i> 2. Target Job (Optional)
+                            </h5>
+                            <span class="badge bg-teal-subtle text-teal">Recommended</span>
+                        </div>
+                        <p class="text-muted small mb-3">
+                            Paste the job role description or requirements to enable TF-IDF keyword matching and cosine compatibility scoring.
+                        </p>
+                        
+                        <div class="mb-3 flex-grow-1">
+                            <textarea class="form-control rounded-3" name="job_description" id="jobDescription" rows="8" placeholder="Paste job requirements, required technologies, qualifications, or company JD here..."></textarea>
+                        </div>
+
+                        <small class="text-muted">
+                            <i class="fa-solid fa-lightbulb text-warning me-1"></i> If omitted, a general ATS industry evaluation will be performed.
+                        </small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submit Button Bar -->
+            <div class="text-center mt-4">
+                <button type="submit" class="btn btn-teal btn-lg px-5 py-3 rounded-pill fw-bold shadow" id="submitBtn">
+                    <i class="fa-solid fa-magnifying-glass-chart me-2"></i> Run ATS Resume Analysis
+                </button>
+            </div>
+        </form>
+
+        <!-- Loading Overlay / Spinner (Hidden by default) -->
+        <div id="loadingOverlay" class="loading-overlay d-none">
+            <div class="loading-box text-center p-5 rounded-4 bg-white shadow-lg">
+                <div class="spinner-border text-teal mb-3" style="width: 3.5rem; height: 3.5rem;" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <h4 class="fw-bold text-charcoal mb-2">Analyzing Resume...</h4>
+                <p class="text-muted small mb-0" id="loadingStatusText">
+                    Extracting text &bull; Checking ATS sections &bull; Computing TF-IDF similarity
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

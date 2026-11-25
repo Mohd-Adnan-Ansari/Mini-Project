@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}Analysis History — ATS Resume Checker{% endblock %}
+
+{% block content %}
+<div class="container py-4 py-lg-5">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+        <div>
+            <h2 class="fw-bold text-charcoal mb-1">Analysis History</h2>
+            <p class="text-muted small mb-0">Review previous resume scans, compare scores, and download reports</p>
+        </div>
+        <div class="d-flex gap-2">
+            <a href="{{ url_for('resume.analyze') }}" class="btn btn-teal rounded-pill px-4">
+                <i class="fa-solid fa-upload me-2"></i> Scan New Resume
+            </a>
+            {% if analyses %}
+                <button type="button" class="btn btn-outline-danger rounded-pill px-3" onclick="clearAllHistory()">
+                    <i class="fa-solid fa-trash me-1"></i> Clear All History
+                </button>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-4 bg-white p-4">
+        {% if analyses %}
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light small text-uppercase text-muted">
+                        <tr>
+                            <th>#</th>
+                            <th>Resume File</th>
+                            <th>Analysis Date</th>
+                            <th>ATS Score</th>
+                            <th>Job Match</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for a in analyses %}
+                            <tr id="row-{{ a.id }}">
+                                <td class="text-muted small">{{ loop.index }}</td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <i class="fa-solid fa-file-pdf text-danger fs-5 me-2"></i>
+                                        <span class="fw-medium text-charcoal">{{ a.filename }}</span>
+                                    </div>
+                                </td>
+                                <td class="text-muted small">{{ a.analysis_date.strftime('%B %d, %Y - %I:%M %p') }}</td>
+                                <td>
+                                    <span class="badge rounded-pill px-3 py-2 {% if a.ats_score >= 75 %}bg-success{% elif a.ats_score >= 50 %}bg-warning text-dark{% else %}bg-danger{% endif %}">
+                                        {{ a.ats_score }} / 100
+                                    </span>
+                                </td>
+                                <td>
+                                    {% if a.job_similarity is not none %}
+                                        <span class="badge bg-teal-subtle text-teal border border-teal-subtle">
+                                            {{ a.job_similarity }}% similarity
+                                        </span>
+                                    {% else %}
+                                        <span class="text-muted small">General Scan</span>
+                                    {% endif %}
+                                </td>
+                                <td class="text-end">
+                                    <div class="btn-group btn-group-sm">
+                                        <a href="{{ url_for('dashboard.view_analysis', id=a.id) }}" class="btn btn-outline-teal" title="View Full Report">
+                                            <i class="fa-solid fa-chart-pie me-1"></i> View
+                                        </a>
+                                        <a href="{{ url_for('resume.download_report', id=a.id) }}" class="btn btn-outline-secondary" title="Download PDF">
+                                            <i class="fa-solid fa-download"></i>
+                                        </a>
+                                        <button type="button" class="btn btn-outline-danger" onclick="deleteAnalysis({{ a.id }})" title="Delete Record">
+                                            <i class="fa-solid fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="text-center py-5">
+                <div class="empty-state-icon bg-light text-muted rounded-circle mx-auto mb-3">
+                    <i class="fa-regular fa-clock-rotate-left fs-2"></i>
+                </div>
+                <h5 class="fw-bold text-charcoal">No History Records Available</h5>
+                <p class="text-muted small mb-4">When you analyze resumes, your historical reports will be preserved here.</p>
+                <a href="{{ url_for('resume.analyze') }}" class="btn btn-teal rounded-pill px-4">
+                    <i class="fa-solid fa-cloud-arrow-up me-2"></i> Analyze Your First Resume
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

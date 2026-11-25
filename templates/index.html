@@ -1,0 +1,227 @@
+{% extends "base.html" %}
+
+{% block title %}ATS Resume Checker — Make Your Resume ATS Ready{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section text-white py-5">
+    <div class="container py-lg-5">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-7">
+                <div class="badge bg-teal-subtle text-teal border border-teal-subtle px-3 py-2 rounded-pill mb-3">
+                    <i class="fa-solid fa-graduation-cap me-1"></i> B.Tech Mini Project &bull; CSE (AI & ML) &bull; Team 33
+                </div>
+                <h1 class="display-4 fw-bold lh-sm mb-3">
+                    Make Your Resume <span class="text-teal">ATS Ready</span>
+                </h1>
+                <p class="lead text-light-muted mb-4 pe-lg-4">
+                    Analyze your resume, discover missing keywords, check job compatibility and improve your chances of getting shortlisted.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="{{ url_for('resume.analyze') }}" class="btn btn-teal btn-lg px-4 rounded-pill shadow-sm">
+                        <i class="fa-solid fa-file-arrow-up me-2"></i> Analyze My Resume
+                    </a>
+                    <a href="#how-it-works" class="btn btn-outline-light btn-lg px-4 rounded-pill">
+                        Learn More <i class="fa-solid fa-arrow-down ms-2"></i>
+                    </a>
+                </div>
+                <div class="row g-3 mt-4 pt-3 border-top border-white border-opacity-10 text-muted small">
+                    <div class="col-auto d-flex align-items-center">
+                        <i class="fa-solid fa-check-circle text-success me-2"></i> PDF & DOCX Support
+                    </div>
+                    <div class="col-auto d-flex align-items-center">
+                        <i class="fa-solid fa-check-circle text-success me-2"></i> TF-IDF Similarity
+                    </div>
+                    <div class="col-auto d-flex align-items-center">
+                        <i class="fa-solid fa-check-circle text-success me-2"></i> Downloadable PDF Report
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-5 text-center">
+                <div class="hero-card-preview p-4 rounded-4 shadow-lg text-start position-relative">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="badge bg-teal text-white"><i class="fa-solid fa-shield-check me-1"></i> ATS Evaluated</span>
+                        <span class="fw-bold text-teal fs-4">88/100</span>
+                    </div>
+                    <div class="mb-3">
+                        <div class="small text-muted mb-1">Keywords Match</div>
+                        <div class="progress" style="height: 8px;">
+                            <div class="progress-bar bg-teal" role="progressbar" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="small text-muted mb-1">Formatting & Layout</div>
+                        <div class="progress" style="height: 8px;">
+                            <div class="progress-bar bg-teal" role="progressbar" style="width: 95%"></div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="small text-muted mb-1">Skills Completeness</div>
+                        <div class="progress" style="height: 8px;">
+                            <div class="progress-bar bg-info" role="progressbar" style="width: 80%"></div>
+                        </div>
+                    </div>
+                    <div class="p-2 rounded-3 bg-light text-dark small mt-3">
+                        <i class="fa-solid fa-lightbulb text-warning me-1"></i>
+                        <strong>Suggestion:</strong> Add 2 missing keywords from the job description for a higher score.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section id="features" class="py-5 bg-white">
+    <div class="container py-4">
+        <div class="text-center max-w-700 mx-auto mb-5">
+            <span class="badge bg-teal-subtle text-teal px-3 py-2 rounded-pill fw-semibold mb-2">Core Capabilities</span>
+            <h2 class="fw-bold text-charcoal">Everything You Need To Pass ATS Screening</h2>
+            <p class="text-muted">Built with actual document parsers, natural language processing, and machine learning models.</p>
+        </div>
+
+        <div class="row g-4">
+            <!-- Feature 1 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 border-0 shadow-sm rounded-4 p-4 hover-lift">
+                    <div class="feature-icon-box bg-teal-subtle text-teal rounded-3 mb-3">
+                        <i class="fa-solid fa-file-lines fs-4"></i>
+                    </div>
+                    <h5 class="fw-bold text-charcoal mb-2">Multi-Format Document Parsing</h5>
+                    <p class="text-muted small mb-0">
+                        Extracts actual resume text and metadata from PDF and DOCX files using PyMuPDF and python-docx. Detects scanned image PDFs without misleading text output.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 border-0 shadow-sm rounded-4 p-4 hover-lift">
+                    <div class="feature-icon-box bg-teal-subtle text-teal rounded-3 mb-3">
+                        <i class="fa-solid fa-layer-group fs-4"></i>
+                    </div>
+                    <h5 class="fw-bold text-charcoal mb-2">Section & Header Detection</h5>
+                    <p class="text-muted small mb-0">
+                        Intelligently identifies standard sections like Education, Experience, Projects, Skills, and Contact details using flexible regex heuristics.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 border-0 shadow-sm rounded-4 p-4 hover-lift">
+                    <div class="feature-icon-box bg-teal-subtle text-teal rounded-3 mb-3">
+                        <i class="fa-solid fa-code fs-4"></i>
+                    </div>
+                    <h5 class="fw-bold text-charcoal mb-2">Technical Skill Extraction</h5>
+                    <p class="text-muted small mb-0">
+                        Verifies presence of programming languages, frameworks, cloud tools, databases, and AI/ML skills against a curated database without hallucination.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Feature 4 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 border-0 shadow-sm rounded-4 p-4 hover-lift">
+                    <div class="feature-icon-box bg-teal-subtle text-teal rounded-3 mb-3">
+                        <i class="fa-solid fa-bullseye fs-4"></i>
+                    </div>
+                    <h5 class="fw-bold text-charcoal mb-2">TF-IDF & Cosine Job Matching</h5>
+                    <p class="text-muted small mb-0">
+                        Computes mathematical text similarity between your resume and a target job description using Scikit-Learn TF-IDF vectorization and cosine similarity.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Feature 5 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 border-0 shadow-sm rounded-4 p-4 hover-lift">
+                    <div class="feature-icon-box bg-teal-subtle text-teal rounded-3 mb-3">
+                        <i class="fa-solid fa-calculator fs-4"></i>
+                    </div>
+                    <h5 class="fw-bold text-charcoal mb-2">Explainable 100-Point Scoring</h5>
+                    <p class="text-muted small mb-0">
+                        A rule-based scoring engine with full transparency across Formatting (20), Keywords (25), Skills (25), Sections (15), Contact (5), and Readability (10).
+                    </p>
+                </div>
+            </div>
+
+            <!-- Feature 6 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 border-0 shadow-sm rounded-4 p-4 hover-lift">
+                    <div class="feature-icon-box bg-teal-subtle text-teal rounded-3 mb-3">
+                        <i class="fa-solid fa-file-pdf fs-4"></i>
+                    </div>
+                    <h5 class="fw-bold text-charcoal mb-2">Downloadable PDF Reports</h5>
+                    <p class="text-muted small mb-0">
+                        Generates a comprehensive analysis report in PDF format using ReportLab, detailing score breakdowns, missing keywords, and recommendations.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works Section -->
+<section id="how-it-works" class="py-5 bg-light-section">
+    <div class="container py-4">
+        <div class="text-center max-w-700 mx-auto mb-5">
+            <span class="badge bg-teal-subtle text-teal px-3 py-2 rounded-pill fw-semibold mb-2">Workflow</span>
+            <h2 class="fw-bold text-charcoal">How The System Works</h2>
+            <p class="text-muted">Four simple steps from upload to complete ATS optimization.</p>
+        </div>
+
+        <div class="row g-4 text-center">
+            <div class="col-lg-3 col-md-6">
+                <div class="step-card p-4 rounded-4 bg-white shadow-sm h-100">
+                    <div class="step-number text-teal mb-3">01</div>
+                    <h5 class="fw-bold text-charcoal mb-2">Upload Resume</h5>
+                    <p class="text-muted small mb-0">
+                        Drag & drop your PDF or DOCX file. File size up to 10MB is validated securely.
+                    </p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="step-card p-4 rounded-4 bg-white shadow-sm h-100">
+                    <div class="step-number text-teal mb-3">02</div>
+                    <h5 class="fw-bold text-charcoal mb-2">Paste Job Description</h5>
+                    <p class="text-muted small mb-0">
+                        Optionally provide the targeted job role or description for specific keyword matching.
+                    </p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="step-card p-4 rounded-4 bg-white shadow-sm h-100">
+                    <div class="step-number text-teal mb-3">03</div>
+                    <h5 class="fw-bold text-charcoal mb-2">NLP & ML Analysis</h5>
+                    <p class="text-muted small mb-0">
+                        Document parser, TF-IDF vectorizer, and section detection engines evaluate your content.
+                    </p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="step-card p-4 rounded-4 bg-white shadow-sm h-100">
+                    <div class="step-number text-teal mb-3">04</div>
+                    <h5 class="fw-bold text-charcoal mb-2">Get Actionable Insights</h5>
+                    <p class="text-muted small mb-0">
+                        View your estimated ATS score, missing skills, prioritized recommendations, and download the report.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action Banner -->
+<section class="py-5 bg-charcoal text-white text-center">
+    <div class="container py-4">
+        <h2 class="fw-bold mb-3">Ready to Make Your Resume Stand Out?</h2>
+        <p class="lead text-light-muted mb-4 max-w-700 mx-auto">
+            Test your resume today against ATS standards and see exactly where you can improve before submitting your next application.
+        </p>
+        <a href="{{ url_for('resume.analyze') }}" class="btn btn-teal btn-lg px-5 rounded-pill shadow">
+            <i class="fa-solid fa-file-arrow-up me-2"></i> Analyze My Resume Now
+        </a>
+    </div>
+</section>
+{% endblock %}

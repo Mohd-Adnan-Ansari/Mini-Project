@@ -1,0 +1,419 @@
+/* ==========================================================================
+   ATS Resume Checker — Minimalist Modern SaaS Design System
+   Color Palette:
+   - Charcoal:        #0F172A
+   - Teal:            #0D9488
+   - White:           #FFFFFF
+   - Light Background:#F8FAFC
+   - Light Teal:      #5EEAD4
+   - Text Primary:    #1E293B
+   - Text Muted:      #64748B
+   - Border Subtle:   #E2E8F0
+   ========================================================================== */
+
+:root {
+    --color-charcoal: #0F172A;
+    --color-charcoal-card: #1E293B;
+    --color-charcoal-subtle: #1E293B;
+    --color-teal: #0D9488;
+    --color-teal-hover: #0F766E;
+    --color-teal-light: #5EEAD4;
+    --color-teal-subtle: rgba(13, 148, 136, 0.10);
+    --color-bg: #F8FAFC;
+    --color-white: #FFFFFF;
+    --color-text: #1E293B;
+    --color-muted: #64748B;
+    --color-border: #E2E8F0;
+    --color-success: #0D9488;
+    --color-warning: #F59E0B;
+    --color-danger: #EF4444;
+    
+    /* Legacy aliases for seamless template compatibility */
+    --color-navy: var(--color-charcoal);
+    --color-navy-dark: #090D16;
+    --color-navy-subtle: #1E293B;
+    --color-purple: var(--color-teal);
+    --color-purple-hover: var(--color-teal-hover);
+    --color-purple-subtle: var(--color-teal-subtle);
+
+    --border-radius-sm: 8px;
+    --border-radius-md: 12px;
+    --border-radius-lg: 16px;
+    --transition-speed: 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: -0.011em;
+}
+
+/* ---------------- 1. Navbar: Charcoal background with white text ---------------- */
+.navbar,
+.bg-navy,
+.bg-charcoal {
+    background-color: var(--color-charcoal) !important;
+}
+
+.bg-charcoal-subtle,
+.bg-navy-subtle {
+    background-color: var(--color-charcoal-card) !important;
+}
+
+.brand-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, var(--color-teal), var(--color-teal-light));
+    color: #0F172A;
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.brand-text {
+    font-weight: 700;
+    font-size: 1.25rem;
+    letter-spacing: -0.5px;
+    color: #FFFFFF;
+}
+
+.navbar .nav-link {
+    color: rgba(255, 255, 255, 0.75) !important;
+    font-size: 0.92rem;
+    font-weight: 500;
+    transition: color var(--transition-speed);
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+    color: #FFFFFF !important;
+}
+
+/* ---------------- 2. Hero Section: Charcoal + subtle Teal gradient ---------------- */
+.hero-section {
+    background: linear-gradient(135deg, #0F172A 0%, #111E38 60%, #042F2E 100%);
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: -40%;
+    right: -10%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(13, 148, 136, 0.15) 0%, rgba(15, 23, 42, 0) 70%);
+    pointer-events: none;
+}
+
+.text-light-muted {
+    color: #94A3B8;
+}
+
+.hero-card-preview {
+    background: rgba(30, 41, 59, 0.7);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ---------------- 3. Main Background & Cards: Pure White + Subtle Shadows ---------------- */
+.card {
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.04), 0 2px 6px -1px rgba(15, 23, 42, 0.02) !important;
+}
+
+.bg-light-section {
+    background-color: #F1F5F9;
+}
+
+.text-navy,
+.text-charcoal {
+    color: var(--color-charcoal) !important;
+}
+
+/* ---------------- 4. Teal Accents & Buttons ---------------- */
+.text-teal,
+.text-purple {
+    color: var(--color-teal) !important;
+}
+
+.text-teal-light {
+    color: var(--color-teal-light) !important;
+}
+
+.bg-teal,
+.bg-purple {
+    background-color: var(--color-teal) !important;
+    color: #FFFFFF !important;
+}
+
+.bg-teal-subtle,
+.bg-purple-subtle {
+    background-color: var(--color-teal-subtle) !important;
+    color: var(--color-teal) !important;
+}
+
+.border-teal,
+.border-purple {
+    border-color: var(--color-teal) !important;
+}
+
+.border-teal-subtle,
+.border-purple-subtle {
+    border-color: rgba(13, 148, 136, 0.25) !important;
+}
+
+/* Primary buttons: Teal with white text */
+.btn-teal,
+.btn-purple {
+    background-color: var(--color-teal);
+    color: #FFFFFF !important;
+    border: 1px solid var(--color-teal);
+    font-weight: 600;
+    transition: all var(--transition-speed);
+}
+
+.btn-teal:hover,
+.btn-teal:focus,
+.btn-purple:hover,
+.btn-purple:focus {
+    background-color: var(--color-teal-hover);
+    border-color: var(--color-teal-hover);
+    color: #FFFFFF !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(13, 148, 136, 0.25);
+}
+
+/* Secondary buttons: White with Teal borders */
+.btn-outline-teal,
+.btn-outline-purple {
+    color: var(--color-teal) !important;
+    border: 1px solid var(--color-teal);
+    background-color: var(--color-white);
+    font-weight: 600;
+    transition: all var(--transition-speed);
+}
+
+.btn-outline-teal:hover,
+.btn-outline-purple:hover {
+    background-color: var(--color-teal);
+    color: #FFFFFF !important;
+    transform: translateY(-1px);
+}
+
+.btn-outline-navy,
+.btn-outline-charcoal {
+    color: var(--color-charcoal);
+    border: 1px solid #CBD5E1;
+    background-color: var(--color-white);
+    font-weight: 600;
+    transition: all var(--transition-speed);
+}
+
+.btn-outline-navy:hover,
+.btn-outline-charcoal:hover {
+    background-color: #F1F5F9;
+    color: var(--color-charcoal);
+    border-color: #94A3B8;
+}
+
+/* ---------------- 5. Feature & Stat Cards ---------------- */
+.hover-lift {
+    transition: transform var(--transition-speed), box-shadow var(--transition-speed), border-color var(--transition-speed);
+}
+
+.hover-lift:hover {
+    transform: translateY(-3px);
+    border-color: rgba(13, 148, 136, 0.35) !important;
+    box-shadow: 0 12px 28px -4px rgba(15, 23, 42, 0.08) !important;
+}
+
+.feature-icon-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    background-color: var(--color-teal-subtle);
+    color: var(--color-teal);
+    border-radius: 12px;
+}
+
+.stat-icon-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    background-color: var(--color-teal-subtle);
+    color: var(--color-teal);
+    border-radius: 10px;
+}
+
+.step-number {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--color-teal);
+    letter-spacing: -1px;
+}
+
+.step-card {
+    border: 1px solid var(--color-border);
+    transition: transform var(--transition-speed);
+}
+
+.step-card:hover {
+    transform: translateY(-3px);
+}
+
+/* ---------------- 6. Dropzone (Upload) ---------------- */
+.dropzone-area {
+    border: 2px dashed #CBD5E1;
+    background-color: #FAFAFC;
+    cursor: pointer;
+    transition: border-color var(--transition-speed), background-color var(--transition-speed);
+}
+
+.dropzone-area.dragover {
+    border-color: var(--color-teal);
+    background-color: rgba(13, 148, 136, 0.05);
+}
+
+.cursor-pointer {
+    cursor: pointer;
+}
+
+/* ---------------- 7. Loading Overlay ---------------- */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(15, 23, 42, 0.75);
+    backdrop-filter: blur(4px);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.loading-box {
+    max-width: 420px;
+    width: 90%;
+    border: 1px solid var(--color-border);
+}
+
+/* ---------------- 8. ATS Score & Teal Progress Indicators ---------------- */
+.score-circle-wrapper {
+    position: relative;
+    width: 140px;
+    height: 140px;
+}
+
+.score-circle {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 8px solid;
+    transition: transform var(--transition-speed);
+}
+
+/* Teal circular score indicators */
+.score-green {
+    border-color: var(--color-teal);
+    background: rgba(13, 148, 136, 0.06);
+    color: var(--color-teal);
+}
+
+.score-orange {
+    border-color: #F59E0B;
+    background: rgba(245, 158, 11, 0.06);
+    color: #D97706;
+}
+
+.score-red {
+    border-color: #EF4444;
+    background: rgba(239, 68, 68, 0.06);
+    color: #DC2626;
+}
+
+.score-number {
+    line-height: 1;
+}
+
+/* Progress bars with Teal accents */
+.progress-bar.bg-success,
+.progress-bar.bg-teal {
+    background-color: var(--color-teal) !important;
+}
+
+.progress-bar.bg-purple {
+    background-color: var(--color-teal) !important;
+}
+
+.progress-bar.bg-info {
+    background-color: #0284C7 !important;
+}
+
+/* ---------------- 9. Footer: Charcoal Background with White Text ---------------- */
+footer.bg-navy,
+footer.bg-charcoal {
+    background-color: var(--color-charcoal) !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.footer-link {
+    color: #94A3B8;
+    text-decoration: none;
+    transition: color var(--transition-speed);
+}
+
+.footer-link:hover {
+    color: var(--color-teal-light);
+}
+
+/* ---------------- 10. Utilities & Badges ---------------- */
+.badge.bg-success {
+    background-color: var(--color-teal) !important;
+    color: #FFFFFF !important;
+}
+
+.badge.bg-success-subtle {
+    background-color: var(--color-teal-subtle) !important;
+    color: var(--color-teal) !important;
+}
+
+.border-success-subtle {
+    border-color: rgba(13, 148, 136, 0.25) !important;
+}
+
+.max-w-700 { max-width: 700px; }
+.max-w-800 { max-width: 800px; }
+.max-w-900 { max-width: 900px; }
+
+.extra-small {
+    font-size: 0.75rem;
+}
+
+.empty-state-icon {
+    width: 68px;
+    height: 68px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #F1F5F9;
+    color: var(--color-muted);
+}

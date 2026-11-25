@@ -1,0 +1,341 @@
+{% extends "base.html" %}
+
+{% block title %}Analysis Results — {{ analysis.filename }} — ATS Resume Checker{% endblock %}
+
+{% block content %}
+<div class="container py-4 py-lg-5">
+    <!-- Top Bar with Actions -->
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+        <div>
+            <div class="badge bg-teal-subtle text-teal border border-teal-subtle px-3 py-1 rounded-pill mb-2">
+                <i class="fa-solid fa-circle-check me-1"></i> Analysis Completed
+            </div>
+            <h2 class="fw-bold text-charcoal mb-1">{{ analysis.filename }}</h2>
+            <p class="text-muted small mb-0">
+                Analyzed on {{ analysis.analysis_date.strftime('%B %d, %Y at %I:%M %p') }} &bull;
+                Applicant: <strong>{{ contact_info.name or 'Candidate Name Not Detected' }}</strong>
+            </p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            <a href="{{ url_for('resume.download_report', id=analysis.id) }}" class="btn btn-teal rounded-pill px-4 shadow-sm">
+                <i class="fa-solid fa-file-pdf me-2"></i> Download PDF Report
+            </a>
+            <a href="{{ url_for('resume.analyze') }}" class="btn btn-outline-teal rounded-pill px-3">
+                <i class="fa-solid fa-cloud-arrow-up me-1"></i> Analyze Another Resume
+            </a>
+            <a href="{{ url_for('dashboard.index') }}" class="btn btn-outline-charcoal rounded-pill px-3">
+                <i class="fa-solid fa-clock-rotate-left me-1"></i> History
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Score & Overview Row -->
+    <div class="row g-4 mb-4">
+        <!-- Circular Score Card -->
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm rounded-4 p-4 bg-white text-center h-100 d-flex flex-column justify-content-center">
+                <div class="score-circle-wrapper mx-auto mb-3">
+                    <div class="score-circle {% if analysis.ats_score >= 75 %}score-green{% elif analysis.ats_score >= 50 %}score-orange{% else %}score-red{% endif %}" id="scoreCircle">
+                        <span class="score-number fs-1 fw-bold" id="scoreValue">{{ analysis.ats_score }}</span>
+                        <span class="score-max small text-muted">/100</span>
+                    </div>
+                </div>
+
+                <h4 class="fw-bold mb-1 {% if analysis.ats_score >= 75 %}text-success{% elif analysis.ats_score >= 50 %}text-warning{% else %}text-danger{% endif %}">
+                    {% if analysis.ats_score >= 75 %}Excellent Compatibility{% elif analysis.ats_score >= 50 %}Good Compatibility{% else %}Needs Optimization{% endif %}
+                </h4>
+                <p class="text-muted small px-3 mb-3">
+                    Estimated ATS score calculated across formatting, technical skills, keywords, sections, and contact completeness.
+                </p>
+
+                <div class="border-top pt-3 small text-muted">
+                    <i class="fa-solid fa-triangle-exclamation text-warning me-1"></i>
+                    <em>Estimated ATS score. Corporate ATS implementations vary.</em>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6-Category Breakdown Progress Bars -->
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold text-charcoal mb-0">ATS Category Breakdown</h5>
+                    <span class="text-muted small">Max 100 Points</span>
+                </div>
+
+                <div class="d-flex flex-column gap-3">
+                    <!-- Formatting (Max 20) -->
+                    {% set f = score_breakdown.get('formatting', {'score': 0, 'max': 20, 'details': ''}) %}
+                    <div>
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="fw-semibold text-charcoal small"><i class="fa-solid fa-align-left text-teal me-1"></i> Formatting & Layout</span>
+                            <span class="small fw-bold">{{ f.score }} / {{ f.max }} pts</span>
+                        </div>
+                        <div class="progress rounded-pill" style="height: 10px;">
+                            <div class="progress-bar {% if f.score >= 15 %}bg-teal{% elif f.score >= 10 %}bg-warning{% else %}bg-danger{% endif %}" style="width: {{ (f.score / f.max * 100) }}%"></div>
+                        </div>
+                        <div class="text-muted extra-small mt-1">{{ f.details }}</div>
+                    </div>
+
+                    <!-- Keywords (Max 25) -->
+                    {% set k = score_breakdown.get('keywords', {'score': 0, 'max': 25, 'details': ''}) %}
+                    <div>
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="fw-semibold text-charcoal small"><i class="fa-solid fa-key text-teal me-1"></i> Keyword Matching</span>
+                            <span class="small fw-bold">{{ k.score }} / {{ k.max }} pts</span>
+                        </div>
+                        <div class="progress rounded-pill" style="height: 10px;">
+                            <div class="progress-bar {% if k.score >= 18 %}bg-teal{% elif k.score >= 12 %}bg-warning{% else %}bg-danger{% endif %}" style="width: {{ (k.score / k.max * 100) }}%"></div>
+                        </div>
+                        <div class="text-muted extra-small mt-1">{{ k.details }}</div>
+                    </div>
+
+                    <!-- Skills (Max 25) -->
+                    {% set s = score_breakdown.get('skills', {'score': 0, 'max': 25, 'details': ''}) %}
+                    <div>
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="fw-semibold text-charcoal small"><i class="fa-solid fa-code text-teal me-1"></i> Technical Skills Match</span>
+                            <span class="small fw-bold">{{ s.score }} / {{ s.max }} pts</span>
+                        </div>
+                        <div class="progress rounded-pill" style="height: 10px;">
+                            <div class="progress-bar {% if s.score >= 18 %}bg-teal{% elif s.score >= 12 %}bg-warning{% else %}bg-danger{% endif %}" style="width: {{ (s.score / s.max * 100) }}%"></div>
+                        </div>
+                        <div class="text-muted extra-small mt-1">{{ s.details }}</div>
+                    </div>
+
+                    <!-- Sections (Max 15) -->
+                    {% set sec = score_breakdown.get('sections', {'score': 0, 'max': 15, 'details': ''}) %}
+                    <div>
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="fw-semibold text-charcoal small"><i class="fa-solid fa-layer-group text-teal me-1"></i> Section Completeness</span>
+                            <span class="small fw-bold">{{ sec.score }} / {{ sec.max }} pts</span>
+                        </div>
+                        <div class="progress rounded-pill" style="height: 10px;">
+                            <div class="progress-bar {% if sec.score >= 11 %}bg-teal{% elif sec.score >= 8 %}bg-warning{% else %}bg-danger{% endif %}" style="width: {{ (sec.score / sec.max * 100) }}%"></div>
+                        </div>
+                        <div class="text-muted extra-small mt-1">{{ sec.details }}</div>
+                    </div>
+
+                    <!-- Contact (Max 5) -->
+                    {% set c = score_breakdown.get('contact', {'score': 0, 'max': 5, 'details': ''}) %}
+                    <div>
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="fw-semibold text-charcoal small"><i class="fa-solid fa-address-card text-teal me-1"></i> Contact Information</span>
+                            <span class="small fw-bold">{{ c.score }} / {{ c.max }} pts</span>
+                        </div>
+                        <div class="progress rounded-pill" style="height: 10px;">
+                            <div class="progress-bar {% if c.score >= 4 %}bg-teal{% elif c.score >= 2 %}bg-warning{% else %}bg-danger{% endif %}" style="width: {{ (c.score / c.max * 100) }}%"></div>
+                        </div>
+                        <div class="text-muted extra-small mt-1">{{ c.details }}</div>
+                    </div>
+
+                    <!-- Readability (Max 10) -->
+                    {% set r = score_breakdown.get('readability', {'score': 0, 'max': 10, 'details': ''}) %}
+                    <div>
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="fw-semibold text-charcoal small"><i class="fa-solid fa-book-open text-teal me-1"></i> Readability & Action Verbs</span>
+                            <span class="small fw-bold">{{ r.score }} / {{ r.max }} pts</span>
+                        </div>
+                        <div class="progress rounded-pill" style="height: 10px;">
+                            <div class="progress-bar {% if r.score >= 7 %}bg-teal{% elif r.score >= 5 %}bg-warning{% else %}bg-danger{% endif %}" style="width: {{ (r.score / r.max * 100) }}%"></div>
+                        </div>
+                        <div class="text-muted extra-small mt-1">{{ r.details }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chart.js Visualization Row -->
+    <div class="row g-4 mb-4">
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100">
+                <h5 class="fw-bold text-charcoal mb-3"><i class="fa-solid fa-chart-bar text-teal me-2"></i> Score Breakdown Chart</h5>
+                <div style="height: 260px;">
+                    <canvas id="scoreChart"
+                            data-formatting="{{ score_breakdown.formatting.score }}"
+                            data-keywords="{{ score_breakdown.keywords.score }}"
+                            data-skills="{{ score_breakdown.skills.score }}"
+                            data-sections="{{ score_breakdown.sections.score }}"
+                            data-contact="{{ score_breakdown.contact.score }}"
+                            data-readability="{{ score_breakdown.readability.score }}">
+                    </canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100">
+                <h5 class="fw-bold text-charcoal mb-3"><i class="fa-solid fa-chart-pie text-teal me-2"></i> Section Coverage Overview</h5>
+                <div style="height: 260px;">
+                    <canvas id="sectionChart"
+                            data-detected="{{ detected_sections|length }}"
+                            data-missing="{{ missing_sections|length }}">
+                    </canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Job Description Matching Row (If JD provided) -->
+    {% if job_similarity is not none %}
+    <div class="card border-0 shadow-sm rounded-4 p-4 bg-white mb-4 border-start border-4 border-teal">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-3">
+            <div>
+                <h5 class="fw-bold text-charcoal mb-0">
+                    <i class="fa-solid fa-bullseye text-teal me-2"></i> Targeted Job Compatibility
+                </h5>
+                <small class="text-muted">Calculated via Scikit-Learn TF-IDF Vectorization and Cosine Similarity</small>
+            </div>
+            <div class="badge bg-teal px-4 py-2 rounded-pill fs-6">
+                Cosine Similarity: {{ job_similarity }}%
+            </div>
+        </div>
+
+        <div class="row g-4 mt-1">
+            <div class="col-md-6">
+                <h6 class="fw-bold text-teal mb-2"><i class="fa-solid fa-check me-1"></i> Matched Keywords ({{ matched_keywords|length }})</h6>
+                <div class="d-flex flex-wrap gap-2">
+                    {% for kw in matched_keywords %}
+                        <span class="badge bg-teal-subtle text-teal border border-teal-subtle px-3 py-2 rounded-pill">{{ kw }}</span>
+                    {% else %}
+                        <span class="text-muted small">No direct keyword overlap found with targeted job.</span>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="col-md-6">
+                <h6 class="fw-bold text-danger mb-2"><i class="fa-solid fa-xmark me-1"></i> Missing Keywords ({{ missing_keywords|length }})</h6>
+                <div class="d-flex flex-wrap gap-2">
+                    {% for kw in missing_keywords %}
+                        <span class="badge bg-danger-subtle text-danger border border-danger-subtle px-3 py-2 rounded-pill">{{ kw }}</span>
+                    {% else %}
+                        <span class="text-teal small">Great job! All extracted job keywords appear in your resume.</span>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Skills & Sections Row -->
+    <div class="row g-4 mb-4">
+        <!-- Extracted Skills -->
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold text-charcoal mb-0">
+                        <i class="fa-solid fa-code text-teal me-2"></i> Extracted Skills ({{ extracted_skills|length }})
+                    </h5>
+                    <span class="badge bg-light text-muted border">Standardized Verification</span>
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                    {% for skill in extracted_skills %}
+                        <span class="badge bg-teal-subtle text-teal border border-teal-subtle px-3 py-2 rounded-pill">{{ skill }}</span>
+                    {% else %}
+                        <div class="alert alert-warning w-100 mb-0 small">
+                            <i class="fa-solid fa-triangle-exclamation me-1"></i> No recognized technical skills were detected. Add standard technologies (e.g. Python, SQL, React).
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Section Status -->
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100">
+                <h5 class="fw-bold text-charcoal mb-3">
+                    <i class="fa-solid fa-layer-group text-teal me-2"></i> Resume Sections Status
+                </h5>
+                <div class="row g-3">
+                    <div class="col-sm-6">
+                        <div class="small fw-bold text-teal mb-2">Detected Sections ({{ detected_sections|length }})</div>
+                        <ul class="list-unstyled small mb-0 d-flex flex-column gap-2">
+                            {% for sec in detected_sections %}
+                                <li class="text-charcoal"><i class="fa-solid fa-circle-check text-teal me-2"></i> {{ sec }}</li>
+                            {% else %}
+                                <li class="text-muted">None detected</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="small fw-bold text-danger mb-2">Missing Sections ({{ missing_sections|length }})</div>
+                        <ul class="list-unstyled small mb-0 d-flex flex-column gap-2">
+                            {% for sec in missing_sections %}
+                                <li class="text-muted"><i class="fa-solid fa-circle-xmark text-danger me-2"></i> {{ sec }}</li>
+                            {% else %}
+                                <li class="text-teal fw-medium"><i class="fa-solid fa-check-double me-1"></i> All standard sections present!</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Details Extracted -->
+    <div class="card border-0 shadow-sm rounded-4 p-4 bg-white mb-4">
+        <h5 class="fw-bold text-charcoal mb-3">
+            <i class="fa-solid fa-id-card text-teal me-2"></i> Extracted Contact Information
+        </h5>
+        <div class="row g-3 small">
+            <div class="col-md-3">
+                <span class="text-muted d-block">Candidate Name</span>
+                <strong class="text-charcoal">{{ contact_info.name or '<span class="text-danger">Not Detected</span>'|safe }}</strong>
+            </div>
+            <div class="col-md-3">
+                <span class="text-muted d-block">Email Address</span>
+                <strong class="text-charcoal">{{ contact_info.email or '<span class="text-danger">Not Detected</span>'|safe }}</strong>
+            </div>
+            <div class="col-md-3">
+                <span class="text-muted d-block">Phone Number</span>
+                <strong class="text-charcoal">{{ contact_info.phone or '<span class="text-danger">Not Detected</span>'|safe }}</strong>
+            </div>
+            <div class="col-md-3">
+                <span class="text-muted d-block">LinkedIn / GitHub</span>
+                <strong class="text-charcoal">
+                    {% if contact_info.linkedin or contact_info.github %}
+                        {{ contact_info.linkedin or contact_info.github }}
+                    {% else %}
+                        <span class="text-muted">Not Found</span>
+                    {% endif %}
+                </strong>
+            </div>
+        </div>
+    </div>
+
+    <!-- Personalized Actionable Suggestions -->
+    <div class="card border-0 shadow-sm rounded-4 p-4 bg-white mb-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+                <h5 class="fw-bold text-charcoal mb-0">
+                    <i class="fa-solid fa-wand-magic-sparkles text-teal me-2"></i> Actionable Improvement Suggestions
+                </h5>
+                <small class="text-muted">Personalized recommendations generated strictly from detected gaps</small>
+            </div>
+            <span class="badge bg-teal rounded-pill">{{ suggestions|length }} Recommendations</span>
+        </div>
+
+        <div class="row g-3">
+            {% for s in suggestions %}
+                <div class="col-md-6">
+                    <div class="suggestion-item p-3 rounded-3 h-100 border-start border-4 {% if s.category == 'Critical' %}border-danger bg-danger-subtle text-dark{% elif s.category == 'Important' %}border-warning bg-warning-subtle text-dark{% else %}border-info bg-info-subtle text-dark{% endif %}">
+                        <div class="d-flex justify-content-between align-items-start mb-1">
+                            <span class="fw-bold text-charcoal small">{{ s.title }}</span>
+                            <span class="badge {% if s.category == 'Critical' %}bg-danger{% elif s.category == 'Important' %}bg-warning text-dark{% else %}bg-info text-dark{% endif %} extra-small">
+                                {{ s.category }}
+                            </span>
+                        </div>
+                        <p class="small text-muted mb-0">{{ s.description }}</p>
+                    </div>
+                </div>
+            {% else %}
+                <div class="col-12">
+                    <div class="alert alert-success border-0 mb-0">
+                        <i class="fa-solid fa-check-circle me-1"></i> No critical recommendations. Your resume meets essential ATS structural criteria!
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}
