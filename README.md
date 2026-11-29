@@ -7,9 +7,7 @@
 ### Project Overview
 - **Project Type:** B.Tech Mini Project
 - **Branch:** Computer Science & Engineering (AI & ML)
-- **Team:** Team 33
 - **Institute:** Goel Institute of Technology & Management, Lucknow
-- **Project Guide:** Mr. Aman Mishra
 - **Session:** 2026 Academic Cycle
 
 ---
@@ -110,4 +108,4 @@ ats_resume_checker/
 ---
 
 ## License
-Developed for academic submission — B.Tech CSE (AI & ML), Team 33.
+Developed for academic submission — B.Tech CSE (AI & ML).

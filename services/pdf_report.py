@@ -84,7 +84,7 @@ def generate_pdf_report(analysis, output_path):
     # Header
     story.append(Paragraph("ATS Resume Checker — Analysis Report", title_style))
     story.append(Spacer(1, 4))
-    story.append(Paragraph("Goel Institute of Technology & Management, Lucknow | CSE (AI & ML) - Team 33", subtitle_style))
+    story.append(Paragraph("Goel Institute of Technology & Management, Lucknow | CSE (AI & ML)", subtitle_style))
     story.append(Spacer(1, 10))
     story.append(HRFlowable(width="100%", thickness=1.5, color=teal, spaceAfter=12))
 
