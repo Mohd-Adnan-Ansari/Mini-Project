@@ -18,15 +18,15 @@
                     <div class="row g-3">
                         <div class="col-md-6">
                             <label for="name" class="form-label small fw-semibold text-charcoal">Full Name</label>
-                            <input type="text" class="form-control rounded-3" id="name" name="name" value="{{ name or '' }}" placeholder="John Doe" required>
+                            <input type="text" class="form-control rounded-3" id="name" name="name" value="{{ name or '' }}" placeholder="Enter your full name" required>
                         </div>
                         <div class="col-md-6">
                             <label for="email" class="form-label small fw-semibold text-charcoal">Email Address</label>
-                            <input type="email" class="form-control rounded-3" id="email" name="email" value="{{ email or '' }}" placeholder="john@example.com" required>
+                            <input type="email" class="form-control rounded-3" id="email" name="email" value="{{ email or '' }}" placeholder="Enter your email address" required>
                         </div>
                         <div class="col-12">
                             <label for="subject" class="form-label small fw-semibold text-charcoal">Subject</label>
-                            <input type="text" class="form-control rounded-3" id="subject" name="subject" value="{{ subject or '' }}" placeholder="Feedback on ATS Scoring Algorithm" required>
+                            <input type="text" class="form-control rounded-3" id="subject" name="subject" value="{{ subject or '' }}" placeholder="Enter your subject" required>
                         </div>
                         <div class="col-12">
                             <label for="message" class="form-label small fw-semibold text-charcoal">Message Content</label>
@@ -43,32 +43,36 @@
             </div>
         </div>
 
-        <!-- Project & Academic Information Column -->
+        <!-- Help & Support Column -->
         <div class="col-lg-5">
-            <div class="card border-0 shadow-sm rounded-4 p-4 bg-charcoal text-white h-100">
-                <h5 class="fw-bold text-white mb-3">
-                    <i class="fa-solid fa-building-columns text-teal me-2"></i> Institutional Info
-                </h5>
-                <div class="d-flex flex-column gap-3 text-light-muted small mb-4">
-                    <div>
-                        <strong class="text-white d-block mb-1">Institute</strong>
-                        Goel Institute of Technology & Management, Lucknow
+            <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 bg-charcoal text-white h-100 d-flex flex-column">
+                <h4 class="fw-bold text-white mb-3">
+                    <i class="fa-solid fa-headset text-teal me-2"></i> We're Here to Help!
+                </h4>
+                <p class="text-light-muted small mb-4">
+                    Have questions or suggestions? We'd love to hear from you. Send us a message and share your feedback.
+                </p>
+
+                <div class="d-flex flex-column gap-3 mb-4">
+                    <div class="d-flex align-items-center p-3 rounded-3 bg-charcoal-subtle border border-secondary border-opacity-25">
+                        <i class="fa-solid fa-comment-dots text-teal fs-5 me-3"></i>
+                        <span class="fw-semibold text-white">Feedback & Suggestions</span>
                     </div>
-                    <div>
-                        <strong class="text-white d-block mb-1">Department</strong>
-                        Computer Science & Engineering (AI & ML)
+                    <div class="d-flex align-items-center p-3 rounded-3 bg-charcoal-subtle border border-secondary border-opacity-25">
+                        <i class="fa-solid fa-screwdriver-wrench text-teal fs-5 me-3"></i>
+                        <span class="fw-semibold text-white">Technical Support</span>
                     </div>
-                    <div>
-                        <strong class="text-white d-block mb-1">Project Type</strong>
-                        B.Tech Mini Project
+                    <div class="d-flex align-items-center p-3 rounded-3 bg-charcoal-subtle border border-secondary border-opacity-25">
+                        <i class="fa-solid fa-lightbulb text-teal fs-5 me-3"></i>
+                        <span class="fw-semibold text-white">Feature Requests</span>
                     </div>
                 </div>
 
-                <hr class="border-secondary border-opacity-25 my-3">
-
-                <div class="p-3 rounded-3 bg-charcoal-subtle border border-secondary border-opacity-25 small text-light-muted">
-                    <i class="fa-solid fa-circle-info text-teal me-1"></i>
-                    <strong>Note:</strong> Submitted messages are saved directly to the database for academic review and project evaluation.
+                <div class="mt-auto pt-3 border-top border-secondary border-opacity-25">
+                    <div class="p-3 rounded-3 bg-charcoal-subtle border border-secondary border-opacity-25 small text-light-muted d-flex align-items-center">
+                        <i class="fa-solid fa-heart text-teal me-2 fs-6"></i>
+                        <span>Your feedback helps us make ATSChecker better.</span>
+                    </div>
                 </div>
             </div>
         </div>
