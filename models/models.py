@@ -1,8 +1,11 @@
 import json
-from datetime import datetime
+from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 from flask_sqlalchemy import SQLAlchemy
 from flask_login import UserMixin
 from werkzeug.security import generate_password_hash, check_password_hash
+
+IST = ZoneInfo('Asia/Kolkata')
 
 db = SQLAlchemy()
 
@@ -13,7 +16,7 @@ class User(UserMixin, db.Model):
     username = db.Column(db.String(80), unique=True, nullable=False, index=True)
     email = db.Column(db.String(120), unique=True, nullable=False, index=True)
     password_hash = db.Column(db.String(256), nullable=False)
-    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    created_at = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc))
     
     # Guest & Demo session distinction flags
     is_guest = db.Column(db.Boolean, default=False, nullable=False)
@@ -42,7 +45,7 @@ class ResumeAnalysis(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     user_id = db.Column(db.Integer, nullable=True, index=True)
     filename = db.Column(db.String(255), nullable=False)
-    analysis_date = db.Column(db.DateTime, default=datetime.utcnow, index=True)
+    analysis_date = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc), index=True)
     ats_score = db.Column(db.Float, nullable=False)
     
     # JSON-encoded text fields for rich analysis results
@@ -134,6 +137,28 @@ class ResumeAnalysis(db.Model):
     def contact_info(self, value):
         self.contact_info_raw = json.dumps(value)
 
+    @property
+    def analysis_date_ist(self):
+        """Returns analysis_date converted to Indian Standard Time (Asia/Kolkata)."""
+        if not self.analysis_date:
+            return datetime.now(IST)
+        dt = self.analysis_date
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.astimezone(IST)
+
+    @property
+    def analysis_date_iso(self):
+        """Returns UTC ISO 8601 string for reliable frontend JavaScript parsing."""
+        if not self.analysis_date:
+            return datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+        dt = self.analysis_date
+        if dt.tzinfo is None:
+            dt_utc = dt.replace(tzinfo=timezone.utc)
+        else:
+            dt_utc = dt.astimezone(timezone.utc)
+        return dt_utc.strftime('%Y-%m-%dT%H:%M:%SZ')
+
     def __repr__(self):
         return f'<ResumeAnalysis {self.id} User:{self.user_id} Score:{self.ats_score}>'
 
@@ -146,7 +171,7 @@ class ContactMessage(db.Model):
     email = db.Column(db.String(120), nullable=False)
     subject = db.Column(db.String(200), nullable=False)
     message = db.Column(db.Text, nullable=False)
-    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    created_at = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc))
 
     def __repr__(self):
         return f'<ContactMessage {self.id} from {self.name}>'

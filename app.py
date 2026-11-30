@@ -37,6 +37,17 @@ def create_app(config_class=Config):
     @app.route('/about')
     def about():
         return render_template('about.html')
+
+    # Custom Jinja Template Filters
+    @app.template_filter('format_ist')
+    def format_ist_filter(dt, fmt='%B %d, %Y at %I:%M %p'):
+        if not dt:
+            return ""
+        if getattr(dt, 'tzinfo', None) is None:
+            from datetime import timezone
+            dt = dt.replace(tzinfo=timezone.utc)
+        from zoneinfo import ZoneInfo
+        return dt.astimezone(ZoneInfo('Asia/Kolkata')).strftime(fmt)
         
     # Error Handlers
     @app.errorhandler(404)

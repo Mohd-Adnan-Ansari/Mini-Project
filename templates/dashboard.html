@@ -133,7 +133,7 @@
                                     </div>
                                 </td>
                                 <td class="text-muted small">
-                                    {{ a.analysis_date.strftime('%d %b %Y, %I:%M %p') }}
+                                    <span class="ist-timestamp" data-timestamp="{{ a.analysis_date_iso }}" data-format="dashboard">{{ a.analysis_date_ist.strftime('%d %b %Y, %I:%M %p') }}</span>
                                 </td>
                                 <td>
                                     <span class="badge rounded-pill px-3 py-2 {% if a.ats_score >= 75 %}bg-success{% elif a.ats_score >= 50 %}bg-warning text-dark{% else %}bg-danger{% endif %}">

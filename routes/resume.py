@@ -1,5 +1,6 @@
 import os
 import uuid
+from datetime import datetime, timezone
 from flask import (
     Blueprint, render_template, request, redirect, url_for,
     flash, current_app, send_file
@@ -113,6 +114,7 @@ def analyze():
         # 7. Persist analysis to database (No user_id required)
         analysis = ResumeAnalysis(
             filename=filename,
+            analysis_date=datetime.now(timezone.utc),
             ats_score=ats_score,
             job_similarity=job_similarity,
             job_description=job_description if job_description else None,

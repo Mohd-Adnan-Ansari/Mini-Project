@@ -12,7 +12,7 @@
             </div>
             <h2 class="fw-bold text-charcoal mb-1">{{ analysis.filename }}</h2>
             <p class="text-muted small mb-0">
-                Analyzed on {{ analysis.analysis_date.strftime('%B %d, %Y at %I:%M %p') }} &bull;
+                Analyzed on <span class="ist-timestamp" data-timestamp="{{ analysis.analysis_date_iso }}" data-format="results">{{ analysis.analysis_date_ist.strftime('%B %d, %Y at %I:%M %p') }}</span> &bull;
                 Applicant: <strong>{{ contact_info.name or 'Candidate Name Not Detected' }}</strong>
             </p>
         </div>

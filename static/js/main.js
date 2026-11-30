@@ -233,6 +233,57 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         }, 5000);
     });
+
+    // -------------------------------------------------------------
+    // 5. Dynamic Indian Standard Time (IST - Asia/Kolkata) Formatter
+    // -------------------------------------------------------------
+    const timestampElements = document.querySelectorAll('.ist-timestamp, [data-timestamp]');
+    if (timestampElements.length > 0) {
+        timestampElements.forEach(function (el) {
+            const rawIso = el.getAttribute('data-timestamp');
+            if (!rawIso) return;
+            try {
+                const dateObj = new Date(rawIso);
+                if (isNaN(dateObj.getTime())) return;
+
+                const formatType = el.getAttribute('data-format') || 'results';
+                const timeStr = dateObj.toLocaleTimeString('en-US', {
+                    timeZone: 'Asia/Kolkata',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    hour12: true
+                });
+
+                if (formatType === 'results') {
+                    const dateStr = dateObj.toLocaleDateString('en-US', {
+                        timeZone: 'Asia/Kolkata',
+                        year: 'numeric',
+                        month: 'long',
+                        day: 'numeric'
+                    });
+                    el.textContent = `${dateStr} at ${timeStr}`;
+                } else if (formatType === 'history') {
+                    const dateStr = dateObj.toLocaleDateString('en-US', {
+                        timeZone: 'Asia/Kolkata',
+                        year: 'numeric',
+                        month: 'long',
+                        day: 'numeric'
+                    });
+                    el.textContent = `${dateStr} - ${timeStr}`;
+                } else if (formatType === 'dashboard') {
+                    const dateStr = dateObj.toLocaleDateString('en-US', {
+                        timeZone: 'Asia/Kolkata',
+                        year: 'numeric',
+                        month: 'short',
+                        day: 'numeric'
+                    });
+                    el.textContent = `${dateStr}, ${timeStr}`;
+                }
+            } catch (err) {
+                console.warn('IST dynamic formatting fallback used:', err);
+            }
+        });
+    }
 });
 
 // -------------------------------------------------------------

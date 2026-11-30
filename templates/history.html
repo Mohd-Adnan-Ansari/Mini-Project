@@ -45,7 +45,7 @@
                                         <span class="fw-medium text-charcoal">{{ a.filename }}</span>
                                     </div>
                                 </td>
-                                <td class="text-muted small">{{ a.analysis_date.strftime('%B %d, %Y - %I:%M %p') }}</td>
+                                <td class="text-muted small"><span class="ist-timestamp" data-timestamp="{{ a.analysis_date_iso }}" data-format="history">{{ a.analysis_date_ist.strftime('%B %d, %Y - %I:%M %p') }}</span></td>
                                 <td>
                                     <span class="badge rounded-pill px-3 py-2 {% if a.ats_score >= 75 %}bg-success{% elif a.ats_score >= 50 %}bg-warning text-dark{% else %}bg-danger{% endif %}">
                                         {{ a.ats_score }} / 100

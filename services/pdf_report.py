@@ -89,7 +89,7 @@ def generate_pdf_report(analysis, output_path):
     story.append(HRFlowable(width="100%", thickness=1.5, color=teal, spaceAfter=12))
 
     # Meta Info Table
-    date_str = analysis.analysis_date.strftime('%B %d, %Y at %I:%M %p') if analysis.analysis_date else datetime.utcnow().strftime('%B %d, %Y')
+    date_str = analysis.analysis_date_ist.strftime('%B %d, %Y at %I:%M %p') if hasattr(analysis, 'analysis_date_ist') and analysis.analysis_date_ist else (analysis.analysis_date.strftime('%B %d, %Y at %I:%M %p') if analysis.analysis_date else datetime.now().strftime('%B %d, %Y'))
     meta_data = [
         [Paragraph(f"<b>Filename:</b> {analysis.filename}", normal_style),
          Paragraph(f"<b>Date:</b> {date_str}", normal_style)],
