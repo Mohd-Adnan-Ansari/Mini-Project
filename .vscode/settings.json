@@ -1,0 +1,19 @@
+{
+  // Associate all HTML files in the templates/ folder with the "jinja-html"
+  // language identifier. This prevents VS Code's built-in HTML/CSS validator
+  // from treating Jinja block tags ({% %} / {{ }}) inside class="" attributes
+  // as CSS tokens, which caused false-positive css-propertyvalueexpected and
+  // css-ruleselectorexpected errors (Problems panel, results.html lines 38-140).
+  //
+  // "jinja-html" is recognised by the popular "Better Jinja" extension
+  // (samuelcolvin.jinjahtml). If that extension is not installed, VS Code
+  // gracefully falls back to treating these files as plain text, which also
+  // suppresses the spurious CSS errors. Flask/Jinja rendering is unaffected.
+  //
+  // css.validate and html.validate are intentionally left at their defaults
+  // (true) so CSS validation still works in standalone .css files and in
+  // non-template HTML files.
+  "files.associations": {
+    "**/templates/*.html": "jinja-html"
+  }
+}
